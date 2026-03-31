@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Stack: VTEX IO — React + CSS Modules + vtex link
+
+language: "pt-BR"
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_details: false
+  collapse_walkthrough: true
+
+auto_review:
+  enabled: true
+  drafts: false
+
+path_filters:
+  - "!**/node_modules/**"
+  - "!**/*.snap"
+  - "!**/dist/**"
+  - "!**/*.min.js"
+  - "!yarn.lock"
+  - "!package-lock.json"
+
+path_instructions:
+  - path: "react/**/*.{tsx,jsx}"
+    instructions: |
+      Verifique: hooks do React usados corretamente, acessibilidade básica
+      (alt em imagens, labels em inputs), loading states em operações assíncronas.
+      CSS deve usar CSS Modules (styles.xxx) — nunca classes globais ou builder styles 2.x.
+      Ignore preferências de formatação.
+  - path: "react/**/*.css"
+    instructions: |
+      CSS Modules apenas. Verifique se há seletores globais acidentais
+      (sem :local ou sem o padrão de módulo). Evite !important.
+  - path: "store/**"
+    instructions: |
+      Arquivos de configuração VTEX Store Framework (blocks, routes, interfaces).
+      Verifique se os block IDs são únicos e se as interfaces estão corretas.
+  - path: "styles/**"
+    instructions: |
+      Arquivos de estilo global VTEX. Alterações aqui afetam o tema inteiro —
+      verifique impacto em mobile e desktop.
+
+ignore_title_keywords:
+  - "WIP"
+  - "DO NOT MERGE"
+  - "wip"
+  - "chore"
+
+base_branches:
+  - "main"
+  - "master"
+  - "develop"
+
+chat:
+  auto_reply: true

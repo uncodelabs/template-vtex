@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.next/
+*.snap
+yarn.lock
+package-lock.json
+.DS_Store
+.vscode/
+token.txt
